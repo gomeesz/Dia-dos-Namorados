@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amor é Memória — Dia dos Namorados</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg width="38" height="34" viewBox="0 0 38 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lg1" x1="0" y1="0" x2="38" y2="34" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F0789A"/>
+          <stop offset="100%" stop-color="#D63B6F"/>
+        </linearGradient>
+      </defs>
+      <path d="M19 31.5C19 31.5 2 21 2 11C2 6 6 2.5 10.5 2.5C14 2.5 17 4.5 19 7.5C21 4.5 24 2.5 27.5 2.5C32 2.5 36 6 36 11C36 21 19 31.5 19 31.5Z" fill="url(#lg1)"/>
+      <circle cx="11" cy="9" r="1.8" fill="white" opacity="0.5"/>
+      <circle cx="15" cy="5.5" r="1" fill="white" opacity="0.35"/>
+    </svg>
+    <div class="nav-logo-text">
+      Amor é Memória
+      <span>Dia dos Namorados</span>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="curiosidades.html">Curiosidades</a></li>
+    <li><a href="ideias.html">Ideias</a></li>
+    <li><a href="presentes.html">Presentes</a></li>
+    <li><a href="historia.html">História</a></li>
+    <li><a href="dicas.html">Dicas</a></li>
+  </ul>
+
+  <button class="burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section id="home">
+  <div class="hero-logo reveal">
+    <svg width="110" height="98" viewBox="0 0 110 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hlg" x1="0" y1="0" x2="110" y2="98" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F0789A"/>
+          <stop offset="50%" stop-color="#D63B6F"/>
+          <stop offset="100%" stop-color="#8B1A42"/>
+        </linearGradient>
+        <filter id="glow-f">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path filter="url(#glow-f)" d="M55 92C55 92 6 62 6 30C6 16 16 6 30 6C39 6 47 11 55 20C63 11 71 6 80 6C94 6 104 16 104 30C104 62 55 92 55 92Z" fill="url(#hlg)"/>
+      <text x="55" y="56" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="32" font-weight="700" font-style="italic" fill="rgba(255,255,255,0.9)">♥</text>
+      <circle cx="32" cy="24" r="4.5" fill="white" opacity="0.45"/>
+      <circle cx="42" cy="14" r="2.5" fill="white" opacity="0.3"/>
+      <circle cx="24" cy="32" r="2" fill="white" opacity="0.25"/>
+    </svg>
+  </div>
+
+  <p class="hero-eyebrow reveal">12 de junho · data de memórias</p>
+  <h1 class="hero-h1 reveal">Amor <em>é Memória</em></h1>
+  <p class="hero-sub reveal">
+    Tudo sobre o Dia dos Namorados em um só lugar — curiosidades, ideias criativas,
+    presentes inesquecíveis e muito mais para celebrar o amor com quem você ama.
+  </p>
+
+  <div class="hero-btns reveal">
+    <a href="curiosidades.html" class="btn btn-primary">Explorar o Site</a>
+    <a href="ideias.html" class="btn btn-ghost">Ver Ideias Românticas</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <svg width="30" height="27" viewBox="0 0 38 34" fill="none">
+      <path d="M19 31.5C19 31.5 2 21 2 11C2 6 6 2.5 10.5 2.5C14 2.5 17 4.5 19 7.5C21 4.5 24 2.5 27.5 2.5C32 2.5 36 6 36 11C36 21 19 31.5 19 31.5Z" fill="#D63B6F" opacity=".8"/>
+    </svg>
+    <span class="footer-logo-text">Amor é Memória</span>
+  </div>
+  <nav class="footer-nav">
+    <a href="index.html">Home</a>
+    <a href="curiosidades.html">Curiosidades</a>
+    <a href="ideias.html">Ideias</a>
+    <a href="presentes.html">Presentes</a>
+    <a href="dicas.html">Dicas</a>
+  </nav>
+  <p class="footer-copy">Arthur Araújo Gomes UCB · 12 de junho · Dia dos Namorados</p>
+</footer>
+
+<script>
+const cvs = document.getElementById('canvas-bg'); const ctx = cvs.getContext('2d'); let hearts = [];
+function resize() { cvs.width = innerWidth; cvs.height = innerHeight; } resize(); addEventListener('resize', resize);
+function drawHeart(x, y, s, color, alpha) { ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; const k = s / 30; ctx.beginPath(); ctx.moveTo(x, y + 7 * k); ctx.bezierCurveTo(x, y, x - 15*k, y, x - 15*k, y + 10*k); ctx.bezierCurveTo(x - 15*k, y + 20*k, x, y + 25*k, x, y + 30*k); ctx.bezierCurveTo(x, y + 25*k, x + 15*k, y + 20*k, x + 15*k, y + 10*k); ctx.bezierCurveTo(x + 15*k, y, x, y, x, y + 7 * k); ctx.closePath(); ctx.fill(); ctx.restore(); }
+let t = 0; function tick() { ctx.clearRect(0, 0, cvs.width, cvs.height); t++; if (t % 55 === 0) { hearts.push({ x: Math.random() * innerWidth, y: innerHeight + 20, s: 8 + Math.random() * 14, spd: .35 + Math.random() * .55, dr: (Math.random() - .5) * .25, a: .04 + Math.random() * .07, c: Math.random() > .5 ? '#D63B6F' : '#F0789A' }); } hearts = hearts.filter(h => { h.y -= h.spd; h.x += h.dr; if (h.y < -50) return false; drawHeart(h.x, h.y, h.s, h.c, h.a); return true; }); requestAnimationFrame(tick); } tick();
+const io = new IntersectionObserver(entries => { entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 70); io.unobserve(e.target); } }); }, { threshold: .1 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => io.observe(el));
+addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', scrollY > 40); });
+document.getElementById('burger').addEventListener('click', () => { document.getElementById('nav-links').classList.toggle('open'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,959 @@
+/* =====================================================
+   AMOR EM FLOR — Dia dos Namorados
+   Arquivo: estilo.css
+   ===================================================== */
+
+/* ── Reset e variáveis ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --rose:     #D63B6F;
+  --rose-lt:  #F0789A;
+  --petal:    #FFCEE0;
+  --gold:     #D4956A;
+  --cream:    #FFF7F0;
+  --dark:     #1E0810;
+  --muted:    #7A3050;
+  --card-bg:  #FFFFFF;
+  --border:   rgba(214, 59, 111, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ── Canvas de corações flutuantes ── */
+#canvas-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .45;
+}
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .9rem 5vw;
+  background: rgba(255, 247, 240, .92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow .3s;
+}
+
+#navbar.scrolled {
+  box-shadow: 0 2px 20px rgba(214, 59, 111, .1);
+}
+
+/* Logo no nav */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  text-decoration: none;
+}
+
+.nav-logo svg {
+  flex-shrink: 0;
+}
+
+.nav-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--rose);
+  line-height: 1;
+  letter-spacing: .01em;
+}
+
+.nav-logo-text span {
+  display: block;
+  font-size: .6rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: .1rem;
+}
+
+/* Links do nav */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .2s;
+  position: relative;
+  padding-bottom: 3px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--rose);
+  transition: width .25s;
+}
+
+.nav-links a:hover {
+  color: var(--rose);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Botão hambúrguer (mobile) */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 4px;
+}
+
+.burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--rose);
+  border-radius: 2px;
+  transition: .3s;
+}
+
+/* =====================================================
+   HOME / BANNER / HERO
+   ===================================================== */
+#home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 7rem 5vw 5rem;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(160deg, #FFF0F5 0%, var(--cream) 55%, #FEF3EA 100%);
+}
+
+/* Logo hero animada */
+.hero-logo {
+  margin-bottom: 2.5rem;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.hero-eyebrow {
+  font-size: .7rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 9vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #1E0810;
+  margin-bottom: .4rem;
+}
+
+.hero-h1 em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+.hero-sub {
+  font-size: clamp(.95rem, 2vw, 1.15rem);
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 520px;
+  margin: .6rem auto 2.4rem;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Botões */
+.btn {
+  display: inline-block;
+  padding: .75rem 2.2rem;
+  border-radius: 50px;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all .25s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--rose);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(214, 59, 111, .32);
+}
+
+.btn-primary:hover {
+  background: #B8305D;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(214, 59, 111, .4);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--rose);
+  border: 1.5px solid var(--rose);
+}
+
+.btn-ghost:hover {
+  background: var(--rose);
+  color: #fff;
+}
+
+/* Indicador de scroll */
+.hero-scroll {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  color: var(--rose-lt);
+  font-size: .7rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--rose-lt), transparent);
+  animation: scroll-anim 2s ease-in-out infinite;
+}
+
+@keyframes scroll-anim {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50%       { transform: scaleY(.5); opacity: .4; }
+}
+
+/* =====================================================
+   SEÇÕES — ESTILOS COMUNS
+   ===================================================== */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 5vw;
+}
+
+.sec-label {
+  font-size: .68rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: .8rem;
+}
+
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  color: #1E0810;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.sec-title em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+.sec-desc {
+  font-size: .98rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.85;
+  max-width: 560px;
+}
+
+.section-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* Divisor com coração */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider-heart {
+  color: var(--rose-lt);
+  font-size: 1rem;
+}
+
+/* =====================================================
+   CURIOSIDADES
+   ===================================================== */
+#curiosidades {
+  background: linear-gradient(170deg, var(--cream) 0%, #FFF0F6 100%);
+}
+
+.curio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.6rem;
+  margin-top: 3rem;
+}
+
+.curio-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 2rem 1.8rem;
+  border: 1px solid var(--border);
+  transition: transform .25s, box-shadow .25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.curio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 36px rgba(214, 59, 111, .1);
+}
+
+.curio-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+}
+
+.curio-emoji {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.curio-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1E0810;
+  margin-bottom: .6rem;
+}
+
+.curio-card p {
+  font-size: .88rem;
+  line-height: 1.8;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.curio-tag {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .25rem .75rem;
+  background: var(--petal);
+  color: var(--rose);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: 20px;
+}
+
+/* =====================================================
+   IDEIAS
+   ===================================================== */
+#ideias {
+  background: #FFF7F0;
+}
+
+.ideias-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.ideias-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.ideia-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--card-bg);
+  padding: 1.4rem 1.6rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  transition: border-color .2s, transform .2s;
+  cursor: default;
+}
+
+.ideia-item:hover {
+  border-color: var(--rose-lt);
+  transform: translateX(4px);
+}
+
+.ideia-num {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose), #B03060);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ideia-item h4 {
+  font-size: .95rem;
+  font-weight: 600;
+  color: #1E0810;
+  margin-bottom: .25rem;
+}
+
+.ideia-item p {
+  font-size: .84rem;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.ideias-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ideias-art svg {
+  filter: drop-shadow(0 8px 30px rgba(214, 59, 111, .15));
+}
+
+/* =====================================================
+   PRESENTES
+   ===================================================== */
+#presentes {
+  background: linear-gradient(175deg, #FFF0F5 0%, var(--cream) 100%);
+}
+
+.presentes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.presente-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 2rem 1.6rem;
+  text-align: center;
+  border: 1px solid var(--border);
+  transition: transform .25s, box-shadow .25s;
+  position: relative;
+}
+
+.presente-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 40px rgba(214, 59, 111, .12);
+}
+
+.presente-badge {
+  position: absolute;
+  top: -10px;
+  right: 16px;
+  background: var(--rose);
+  color: #fff;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .28rem .7rem;
+  border-radius: 20px;
+}
+
+.presente-icon {
+  font-size: 2.8rem;
+  margin-bottom: 1.1rem;
+  display: block;
+}
+
+.presente-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1E0810;
+  margin-bottom: .5rem;
+}
+
+.presente-card p {
+  font-size: .84rem;
+  color: var(--muted);
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+.presente-price {
+  margin-top: 1rem;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--rose);
+}
+
+/* =====================================================
+   HISTÓRIA DO DIA
+   ===================================================== */
+#historia {
+  background: #1E0810;
+  color: #fff;
+}
+
+#historia .sec-title {
+  color: #fff;
+}
+
+#historia .sec-desc {
+  color: rgba(255, 255, 255, .6);
+}
+
+.historia-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tl-item {
+  display: flex;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  position: relative;
+}
+
+.tl-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 38px;
+  bottom: 0;
+  width: 1px;
+  background: rgba(214, 59, 111, .25);
+}
+
+.tl-dot {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(214, 59, 111, .15);
+  border: 1.5px solid rgba(214, 59, 111, .4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.tl-content h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: .35rem;
+}
+
+.tl-content p {
+  font-size: .84rem;
+  color: rgba(255, 255, 255, .55);
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+.tl-year {
+  font-size: .68rem;
+  letter-spacing: .18em;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: .2rem;
+}
+
+/* Citações da história */
+.historia-quote {
+  background: rgba(214, 59, 111, .08);
+  border: 1px solid rgba(214, 59, 111, .2);
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+}
+
+.historia-quote blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  font-style: italic;
+  color: #fff;
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+
+.historia-quote cite {
+  font-size: .75rem;
+  letter-spacing: .15em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* =====================================================
+   COMUNIDADE
+   ===================================================== */
+#comunidade {
+  background: linear-gradient(160deg, #FFF7F0 0%, #FFF0F5 100%);
+}
+
+.comm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.msg-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 1.8rem;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.msg-quote-mark {
+  font-size: 3.5rem;
+  color: var(--petal);
+  font-family: Georgia, serif;
+  line-height: 1;
+  position: absolute;
+  top: .8rem;
+  right: 1.2rem;
+}
+
+.msg-card p {
+  font-size: .9rem;
+  color: var(--muted);
+  line-height: 1.8;
+  font-weight: 300;
+  font-style: italic;
+  margin-bottom: 1.2rem;
+}
+
+.msg-author {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+
+.msg-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--petal), var(--rose-lt));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.msg-name {
+  font-size: .8rem;
+  font-weight: 600;
+  color: #1E0810;
+}
+
+.msg-city {
+  font-size: .72rem;
+  color: var(--rose-lt);
+}
+
+/* =====================================================
+   DICAS ROMÂNTICAS
+   ===================================================== */
+#dicas {
+  background: var(--cream);
+}
+
+.dicas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.dica-card {
+  border-radius: 20px;
+  padding: 2rem 1.6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.dica-card:nth-child(odd) {
+  background: linear-gradient(135deg, var(--rose) 0%, #A02850 100%);
+  color: #fff;
+}
+
+.dica-card:nth-child(even) {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+.dica-card:nth-child(odd) h3,
+.dica-card:nth-child(odd) p {
+  color: #fff;
+}
+
+.dica-card:nth-child(even) h3 {
+  color: #1E0810;
+}
+
+.dica-card:nth-child(even) p {
+  color: var(--muted);
+}
+
+.dica-card:nth-child(odd) .dica-icon {
+  color: rgba(255, 255, 255, .5);
+}
+
+.dica-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.dica-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: .5rem;
+}
+
+.dica-card p {
+  font-size: .86rem;
+  line-height: 1.78;
+  font-weight: 300;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+footer {
+  background: #1E0810;
+  color: rgba(255, 255, 255, .5);
+  text-align: center;
+  padding: 3.5rem 5vw 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  margin-bottom: 1.8rem;
+}
+
+.footer-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.footer-nav a {
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .4);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.footer-nav a:hover {
+  color: var(--rose-lt);
+}
+
+.footer-copy {
+  font-size: .75rem;
+}
+
+.footer-copy span {
+  color: var(--rose-lt);
+}
+
+/* =====================================================
+   ANIMAÇÕES DE SCROLL REVEAL
+   ===================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* =====================================================
+   RESPONSIVO
+   ===================================================== */
+@media (max-width: 768px) {
+  .ideias-layout,
+  .historia-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ideias-art {
+    display: none;
+  }
+
+  .historia-quote {
+    display: none;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(255, 247, 240, .97);
+    padding: 1.2rem 5vw 1.5rem;
+    gap: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .burger {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-btns {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 220px;
+    text-align: center;
+  }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ideias de Presentes — Amor é Memória</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg width="38" height="34" viewBox="0 0 38 34" fill="none"><path d="M19 31.5C19 31.5 2 21 2 11C2 6 6 2.5 10.5 2.5C14 2.5 17 4.5 19 7.5C21 4.5 24 2.5 27.5 2.5C32 2.5 36 6 36 11C36 21 19 31.5 19 31.5Z" fill="#D63B6F"/></svg>
+    <div class="nav-logo-text">Amor é Memória <span>Dia dos Namorados</span></div>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="curiosidades.html">Curiosidades</a></li>
+    <li><a href="ideias.html">Ideias</a></li>
+    <li><a href="presentes.html">Presentes</a></li>
+    <li><a href="dicas.html">Dicas</a></li>
+  </ul>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<section id="presentes" style="padding-top: 120px;">
+  <div class="section-inner">
+    <p class="sec-label reveal">Para presentear</p>
+    <h2 class="sec-title reveal">Presentes que <em>encantam</em></h2>
+    <p class="sec-desc reveal">Do mais simples ao mais especial — há uma opção perfeita para cada história de amor.</p>
+    <div class="divider reveal"><span class="divider-heart">♥</span></div>
+
+    <div class="presentes-grid">
+      <div class="presente-card reveal">
+        <span class="presente-badge">Clássico</span>
+        <span class="presente-icon">🌹</span>
+        <h3>Buquê Artesanal</h3>
+        <p>Um arranjo especial de flores da estação, personalizado com as flores preferidas da pessoa amada.</p>
+        <p class="presente-price">A partir de R$ 60</p>
+      </div>
+      <div class="presente-card reveal">
+        <span class="presente-badge">Experiência</span>
+        <span class="presente-icon">🍽️</span>
+        <h3>Jantar Especial</h3>
+        <p>Reserve um restaurante diferente, um que vocês nunca foram. A novidade já é parte do presente.</p>
+        <p class="presente-price">A partir de R$ 120</p>
+      </div>
+      <div class="presente-card reveal">
+        <span class="presente-badge">Criativo</span>
+        <span class="presente-icon">📸</span>
+        <h3>Ensaio Fotográfico</h3>
+        <p>Registrem momentos juntos com um fotógrafo. As fotos ficam para sempre — o jantar esquece.</p>
+        <p class="presente-price">A partir de R$ 200</p>
+      </div>
+      <div class="presente-card reveal">
+        <span class="presente-badge">Econômico</span>
+        <span class="presente-icon">✉️</span>
+        <h3>Carta Escrita à Mão</h3>
+        <p>Simples, profundo e insubstituível. Uma carta escrita do coração vale mais do que qualquer gadget.</p>
+        <p class="presente-price">Priceless ♥</p>
+      </div>
+      <div class="presente-card reveal">
+        <span class="presente-badge">Tech</span>
+        <span class="presente-icon">🎧</span>
+        <h3>Fone de Ouvido</h3>
+        <p>Para quem ama música — um fone premium para ouvir aquela playlist que você criou especialmente.</p>
+        <p class="presente-price">A partir de R$ 150</p>
+      </div>
+      <div class="presente-card reveal">
+        <span class="presente-badge">Mimo</span>
+        <span class="presente-icon">🛁</span>
+        <h3>Kit Spa em Casa</h3>
+        <p>Velas aromáticas, sais de banho, óleo essencial e uma massagem. Uma noite de relaxamento a dois.</p>
+        <p class="presente-price">A partir de R$ 80</p>
+      </div>
+      <div class="presente-card reveal">
+        <span class="presente-badge">Viagem</span>
+        <span class="presente-icon">✈️</span>
+        <h3>Fim de Semana Fora</h3>
+        <p>Uma viagem de dois dias para uma cidade próxima. Uma pousada charmosa e novas memórias.</p>
+        <p class="presente-price">A partir de R$ 350</p>
+      </div>
+      <div class="presente-card reveal">
+        <span class="presente-badge">Personalizado</span>
+        <span class="presente-icon">🖼️</span>
+        <h3>Arte Personalizada</h3>
+        <p>Um retrato do casal, uma estrela com o nome, um mapa astral — algo criado só para vocês dois.</p>
+        <p class="presente-price">A partir de R$ 90</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-copy">Arthur Araújo Gomes UCB · 12 de junho · Dia dos Namorados</p>
+</footer>
+
+<script>
+const cvs = document.getElementById('canvas-bg'); const ctx = cvs.getContext('2d'); let hearts = [];
+function resize() { cvs.width = innerWidth; cvs.height = innerHeight; } resize(); addEventListener('resize', resize);
+function drawHeart(x, y, s, color, alpha) { ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; const k = s / 30; ctx.beginPath(); ctx.moveTo(x, y + 7 * k); ctx.bezierCurveTo(x, y, x - 15*k, y, x - 15*k, y + 10*k); ctx.bezierCurveTo(x - 15*k, y + 20*k, x, y + 25*k, x, y + 30*k); ctx.bezierCurveTo(x, y + 25*k, x + 15*k, y + 20*k, x + 15*k, y + 10*k); ctx.bezierCurveTo(x + 15*k, y, x, y, x, y + 7 * k); ctx.closePath(); ctx.fill(); ctx.restore(); }
+let t = 0; function tick() { ctx.clearRect(0, 0, cvs.width, cvs.height); t++; if (t % 55 === 0) { hearts.push({ x: Math.random() * innerWidth, y: innerHeight + 20, s: 8 + Math.random() * 14, spd: .35 + Math.random() * .55, dr: (Math.random() - .5) * .25, a: .04 + Math.random() * .07, c: Math.random() > .5 ? '#D63B6F' : '#F0789A' }); } hearts = hearts.filter(h => { h.y -= h.spd; h.x += h.dr; if (h.y < -50) return false; drawHeart(h.x, h.y, h.s, h.c, h.a); return true; }); requestAnimationFrame(tick); } tick();
+const io = new IntersectionObserver(entries => { entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 70); io.unobserve(e.target); } }); }, { threshold: .1 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => io.observe(el));
+addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', scrollY > 40); });
+document.getElementById('burger').addEventListener('click', () => { document.getElementById('nav-links').classList.toggle('open'); });
+</script>
+</body>
+</html>

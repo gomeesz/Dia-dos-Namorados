@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dicas de Relacionamento — Amor é Memória</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg width="38" height="34" viewBox="0 0 38 34" fill="none"><path d="M19 31.5C19 31.5 2 21 2 11C2 6 6 2.5 10.5 2.5C14 2.5 17 4.5 19 7.5C21 4.5 24 2.5 27.5 2.5C32 2.5 36 6 36 11C36 21 19 31.5 19 31.5Z" fill="#D63B6F"/></svg>
+    <div class="nav-logo-text">Amor é Memória <span>Dia dos Namorados</span></div>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="curiosidades.html">Curiosidades</a></li>
+    <li><a href="ideias.html">Ideias</a></li>
+    <li><a href="presentes.html">Presentes</a></li>
+    <li><a href="dicas.html">Dicas</a></li>
+  </ul>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<section id="dicas" style="padding-top: 120px;">
+  <div class="section-inner">
+    <p class="sec-label reveal">Guia do casal</p>
+    <h2 class="sec-title reveal">Dicas para um <em>amor</em> que dura</h2>
+    <p class="sec-desc reveal">Pequenas atitudes que fazem toda a diferença no dia a dia — não só em junho.</p>
+    <div class="divider reveal"><span class="divider-heart">♥</span></div>
+
+    <div class="dicas-grid">
+      <div class="dica-card reveal">
+        <span class="dica-icon">📵</span>
+        <h3>Celular para longe</h3>
+        <p>Reserve pelo menos 30 minutos por dia sem celular para conversar de verdade. Presença de qualidade é mais rara e valiosa do que nunca.</p>
+      </div>
+      <div class="dica-card reveal">
+        <span class="dica-icon">✍️</span>
+        <h3>Deixe bilhetinhos</h3>
+        <p>Um post-it na geladeira, no espelho, na carteira. Coisas pequenas que dizem "eu estava pensando em você" fazem o coração acelerar.</p>
+      </div>
+      <div class="dica-card reveal">
+        <span class="dica-icon">🎲</span>
+        <h3>Experimentem juntos</h3>
+        <p>Uma aula nova, uma culinária diferente, um esporte. Casais que vivem novas experiências juntos mantêm a chama do início.</p>
+      </div>
+      <div class="dica-card reveal">
+        <span class="dica-icon">🗣️</span>
+        <h3>Pergunte, de verdade</h3>
+        <p>Troque o "tá bem?" por "o que foi o melhor do seu dia?" Perguntas abertas geram conversas reais — e conexão verdadeira.</p>
+      </div>
+      <div class="dica-card reveal">
+        <span class="dica-icon">🌙</span>
+        <h3>Rituais noturnos</h3>
+        <p>Criar um ritual simples antes de dormir — um chá juntos, um abraço longo, gratidão pelo dia — cria intimidade que cresce com o tempo.</p>
+      </div>
+      <div class="dica-card reveal">
+        <span class="dica-icon">🎁</span>
+        <h3>Sem data especial</h3>
+        <p>Surpreenda sem motivo. Uma flor numa terça, uma sobremesa favorita sem aniversário. Esses gestos inesperados são os que mais ficam na memória.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-copy">Arthur Araújo Gomes UCB · 12 de junho · Dia dos Namorados</p>
+</footer>
+
+<script>
+const cvs = document.getElementById('canvas-bg'); const ctx = cvs.getContext('2d'); let hearts = [];
+function resize() { cvs.width = innerWidth; cvs.height = innerHeight; } resize(); addEventListener('resize', resize);
+function drawHeart(x, y, s, color, alpha) { ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; const k = s / 30; ctx.beginPath(); ctx.moveTo(x, y + 7 * k); ctx.bezierCurveTo(x, y, x - 15*k, y, x - 15*k, y + 10*k); ctx.bezierCurveTo(x - 15*k, y + 20*k, x, y + 25*k, x, y + 30*k); ctx.bezierCurveTo(x, y + 25*k, x + 15*k, y + 20*k, x + 15*k, y + 10*k); ctx.bezierCurveTo(x + 15*k, y, x, y, x, y + 7 * k); ctx.closePath(); ctx.fill(); ctx.restore(); }
+let t = 0; function tick() { ctx.clearRect(0, 0, cvs.width, cvs.height); t++; if (t % 55 === 0) { hearts.push({ x: Math.random() * innerWidth, y: innerHeight + 20, s: 8 + Math.random() * 14, spd: .35 + Math.random() * .55, dr: (Math.random() - .5) * .25, a: .04 + Math.random() * .07, c: Math.random() > .5 ? '#D63B6F' : '#F0789A' }); } hearts = hearts.filter(h => { h.y -= h.spd; h.x += h.dr; if (h.y < -50) return false; drawHeart(h.x, h.y, h.s, h.c, h.a); return true; }); requestAnimationFrame(tick); } tick();
+const io = new IntersectionObserver(entries => { entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 70); io.unobserve(e.target); } }); }, { threshold: .1 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => io.observe(el));
+addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', scrollY > 40); });
+document.getElementById('burger').addEventListener('click', () => { document.getElementById('nav-links').classList.toggle('open'); });
+</script>
+</body>
+</html>

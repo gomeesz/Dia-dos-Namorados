@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Curiosidades — Amor é Memória</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg width="38" height="34" viewBox="0 0 38 34" fill="none"><path d="M19 31.5C19 31.5 2 21 2 11C2 6 6 2.5 10.5 2.5C14 2.5 17 4.5 19 7.5C21 4.5 24 2.5 27.5 2.5C32 2.5 36 6 36 11C36 21 19 31.5 19 31.5Z" fill="#D63B6F"/></svg>
+    <div class="nav-logo-text">Amor é Memória <span>Dia dos Namorados</span></div>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="curiosidades.html">Curiosidades</a></li>
+    <li><a href="ideias.html">Ideias</a></li>
+    <li><a href="presentes.html">Presentes</a></li>
+    <li><a href="dicas.html">Dicas</a></li>
+  </ul>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<section id="curiosidades" style="padding-top: 120px;">
+  <div class="section-inner">
+    <p class="sec-label reveal">Você sabia?</p>
+    <h2 class="sec-title reveal">Curiosidades sobre o <em>Dia dos Namorados</em></h2>
+    <p class="sec-desc reveal">Fatos e histórias surpreendentes sobre a data mais apaixonada do ano.</p>
+    <div class="divider reveal"><span class="divider-heart">♥</span></div>
+
+    <div class="curio-grid">
+      <div class="curio-card reveal">
+        <span class="curio-emoji">🇧🇷</span>
+        <h3>Tradição Brasileira Única</h3>
+        <p>No Brasil, o Dia dos Namorados é comemorado em 12 de junho — véspera de Santo Antônio, o "casamenteiro". Enquanto boa parte do mundo celebra em 14 de fevereiro, o Brasil criou a própria data nos anos 1950.</p>
+        <span class="curio-tag">Brasil</span>
+      </div>
+      <div class="curio-card reveal">
+        <span class="curio-emoji">🌹</span>
+        <h3>A Rosa Vermelha</h3>
+        <p>A rosa vermelha virou símbolo do amor porque era a flor preferida de Vênus, deusa romana do amor. Cada cor tem um significado: vermelha = paixão, rosa = ternura, amarela = amizade.</p>
+        <span class="curio-tag">Flores</span>
+      </div>
+      <div class="curio-card reveal">
+        <span class="curio-emoji">💌</span>
+        <h3>Bilhões de Cartões</h3>
+        <p>O Dia dos Namorados é o segundo evento que mais gera envio de cartões no mundo, perdendo apenas para o Natal. Estima-se que mais de 1 bilhão de cartões sejam trocados globalmente todo ano.</p>
+        <span class="curio-tag">Cultura</span>
+      </div>
+      <div class="curio-card reveal">
+        <span class="curio-emoji">💍</span>
+        <h3>Pedidos de Casamento</h3>
+        <p>Cerca de 6 milhões de pessoas em todo o mundo pedem em casamento próximo ao Dia dos Namorados. É a data com mais pedidos de noivado do ano, superando o Natal e o Réveillon.</p>
+        <span class="curio-tag">Romance</span>
+      </div>
+      <div class="curio-card reveal">
+        <span class="curio-emoji">🍫</span>
+        <h3>O Poder do Chocolate</h3>
+        <p>A associação entre chocolate e amor não é à toa. O cacau contém feniletilamina — a mesma substância que o cérebro produtos quando nos apaixonamos, gerando sensação de euforia e bem-estar.</p>
+        <span class="curio-tag">Ciência</span>
+      </div>
+      <div class="curio-card reveal">
+        <span class="curio-emoji">❤️</span>
+        <h3>Por que o Coração?</h3>
+        <p>O símbolo "♥" não tem relação anatômica com o coração real. Acredita-se que veio da semente da planta silphium, usada como afrodisíaco na Grécia Antiga, cujo formato ficou associado ao amor.</p>
+        <span class="curio-tag">Símbolos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-copy">Arthur Araújo Gomes UCB · 12 de junho · Dia dos Namorados</p>
+</footer>
+
+<script>
+const cvs = document.getElementById('canvas-bg'); const ctx = cvs.getContext('2d'); let hearts = [];
+function resize() { cvs.width = innerWidth; cvs.height = innerHeight; } resize(); addEventListener('resize', resize);
+function drawHeart(x, y, s, color, alpha) { ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; const k = s / 30; ctx.beginPath(); ctx.moveTo(x, y + 7 * k); ctx.bezierCurveTo(x, y, x - 15*k, y, x - 15*k, y + 10*k); ctx.bezierCurveTo(x - 15*k, y + 20*k, x, y + 25*k, x, y + 30*k); ctx.bezierCurveTo(x, y + 25*k, x + 15*k, y + 20*k, x + 15*k, y + 10*k); ctx.bezierCurveTo(x + 15*k, y, x, y, x, y + 7 * k); ctx.closePath(); ctx.fill(); ctx.restore(); }
+let t = 0; function tick() { ctx.clearRect(0, 0, cvs.width, cvs.height); t++; if (t % 55 === 0) { hearts.push({ x: Math.random() * innerWidth, y: innerHeight + 20, s: 8 + Math.random() * 14, spd: .35 + Math.random() * .55, dr: (Math.random() - .5) * .25, a: .04 + Math.random() * .07, c: Math.random() > .5 ? '#D63B6F' : '#F0789A' }); } hearts = hearts.filter(h => { h.y -= h.spd; h.x += h.dr; if (h.y < -50) return false; drawHeart(h.x, h.y, h.s, h.c, h.a); return true; }); requestAnimationFrame(tick); } tick();
+const io = new IntersectionObserver(entries => { entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 70); io.unobserve(e.target); } }); }, { threshold: .1 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => io.observe(el));
+addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', scrollY > 40); });
+document.getElementById('burger').addEventListener('click', () => { document.getElementById('nav-links').classList.toggle('open'); });
+</script>
+</body>
+</html>
